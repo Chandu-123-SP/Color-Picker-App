@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Picker App</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            text-align: center;
+            margin: 50px;
+        }
+
+        .color-box {
+            width: 200px;
+            height: 200px;
+            margin: 20px auto;
+            border-radius: 10px;
+            border: 2px solid #333;
+        }
+
+        #savedColors {
+            margin-top: 20px;
+            background: #f1f1f1;
+            padding: 10px;
+            border-radius: 8px;
+            width: 300px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+    </style>
+</head>
+<body>
+
+    <h2>🎨 Color Picker App</h2>
+
+    <div class="color-box" id="colorBox"></div>
+
+    <input type="color" id="colorInput">
+
+    <h3>Saved Colors (JSON Array)</h3>
+    <pre id="savedColors">[]</pre>
+
+    <script>
+        let savedColors = [];
+
+        const colorInput = document.getElementById("colorInput");
+        const colorBox = document.getElementById("colorBox");
+        const savedColorsDiv = document.getElementById("savedColors");
+
+        colorInput.addEventListener("input", function () {
+            const chosenColor = colorInput.value;
+
+            // Update color box background
+            colorBox.style.background = chosenColor;
+
+            // Save selected color
+            savedColors.push(chosenColor);
+
+            // Show JSON array
+            savedColorsDiv.textContent = JSON.stringify(savedColors, null, 2);
+        });
+    </script>
+
+</body>
+</html>
